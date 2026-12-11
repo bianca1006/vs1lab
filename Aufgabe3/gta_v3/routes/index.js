@@ -28,9 +28,27 @@ const GeoTag = require('../models/geotag');
  * 
  * TODO: implement the module in the file "../models/geotag-store.js"
  */
+//const GeoTagExamples = require('../models/geotag-examples');
+
+//const store = new GeoTagStore();
+
+
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
 
+const GeoTagExamples = require('../models/geotag-examples');
+
+const store = new GeoTagStore();
+GeoTagExamples.tagList.forEach(tag => {
+    store.addGeoTag(
+        new GeoTag(
+            tag[0],
+            tag[1],
+            tag[2],
+            tag[3]
+        )
+    );
+});
 /**
  * Route '/' for HTTP 'GET' requests.
  * (https://expressjs.com/en/4x/api/application/#appget)
@@ -42,7 +60,7 @@ const GeoTagStore = require('../models/geotag-store');
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+  res.render('index', { taglist: [] , latitude: 49.01379, longitude: 8.390071})
 });
 
 /**
@@ -61,6 +79,31 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/tagging', (req, res) => {
+
+    const geotag = new GeoTag(
+        req.body.name,
+        Number(req.body.latitude),
+        Number(req.body.longitude),
+        req.body.hashtag
+    );
+
+    store.addGeoTag(geotag);
+
+    const result =
+        store.getNearbyGeoTags(
+            Number(req.body.latitude),
+            Number(req.body.longitude),
+            1
+        );
+
+    res.render('index', {
+        taglist: result,
+        latitude: req.body.latitude,
+        longitude: req.body.longitude
+    });
+
+});
 
 /**
  * Route '/discovery' for HTTP 'POST' requests.
@@ -79,5 +122,38 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/discovery', (req, res) => {
+
+    let result;
+
+    if (req.body.searchterm) {
+
+        result =
+            store.searchNearbyGeoTags(
+                Number(req.body.latitude),
+                Number(req.body.longitude),
+                1,
+                req.body.searchterm
+            );
+
+    } else {
+
+        result =
+            store.getNearbyGeoTags(
+                Number(req.body.latitude),
+                Number(req.body.longitude),
+                1
+            );
+
+    }
+
+    res.render('index', {
+        taglist: result,
+        latitude: req.body.latitude,
+        longitude: req.body.longitude
+    });
+
+});
+
 
 module.exports = router;
