@@ -28,12 +28,30 @@ const GeoTag = require('../models/geotag');
  * 
  * TODO: implement the module in the file "../models/geotag-store.js"
  */
+//const GeoTagExamples = require('../models/geotag-examples');
+
+//const store = new GeoTagStore();
+
+
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
 
+const GeoTagExamples = require('../models/geotag-examples');
+
+const store = new GeoTagStore();
+GeoTagExamples.tagList.forEach(tag => {
+    store.addGeoTag(
+        new GeoTag(
+            tag[0],
+            tag[1],
+            tag[2],
+            tag[3]
+        )
+    );
+});
 /**
  * Route '/' for HTTP 'GET' requests.
- * (http://expressjs.com/de/4x/api.html#app.get.method)
+ * (https://expressjs.com/en/4x/api/application/#appget)
  *
  * Requests cary no parameters
  *
@@ -42,15 +60,15 @@ const GeoTagStore = require('../models/geotag-store');
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+  res.render('index', { taglist: [] , latitude: 49.01379, longitude: 8.390071})
 });
 
 /**
  * Route '/tagging' for HTTP 'POST' requests.
- * (http://expressjs.com/de/4x/api.html#app.post.method)
+ * (https://expressjs.com/en/4x/api/application/#apppost)
  *
  * Requests cary the fields of the tagging form in the body.
- * (http://expressjs.com/de/4x/api.html#req.body)
+ * (https://expressjs.com/en/4x/api/request/#reqbody)
  *
  * Based on the form data, a new geotag is created and stored.
  *
@@ -61,14 +79,39 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/tagging', (req, res) => {
+
+    const geotag = new GeoTag(
+        req.body.name,
+        Number(req.body.latitude),
+        Number(req.body.longitude),
+        req.body.hashtag
+    );
+
+    store.addGeoTag(geotag);
+
+    const result =
+        store.getNearbyGeoTags(
+            Number(req.body.latitude),
+            Number(req.body.longitude),
+            1
+        );
+
+    res.render('index', {
+        taglist: result,
+        latitude: req.body.latitude,
+        longitude: req.body.longitude
+    });
+
+});
 
 /**
  * Route '/discovery' for HTTP 'POST' requests.
- * (http://expressjs.com/de/4x/api.html#app.post.method)
+ * (https://expressjs.com/en/4x/api/application/#apppost)
  *
  * Requests cary the fields of the discovery form in the body.
  * This includes coordinates and an optional search term.
- * (http://expressjs.com/de/4x/api.html#req.body)
+ * (https://expressjs.com/en/4x/api/request/#reqbody)
  *
  * As response, the ejs-template is rendered with geotag objects.
  * All result objects are located in the proximity of the given coordinates.
@@ -79,5 +122,38 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/discovery', (req, res) => {
+
+    let result;
+
+    if (req.body.searchterm) {
+
+        result =
+            store.searchNearbyGeoTags(
+                Number(req.body.latitude),
+                Number(req.body.longitude),
+                1,
+                req.body.searchterm
+            );
+
+    } else {
+
+        result =
+            store.getNearbyGeoTags(
+                Number(req.body.latitude),
+                Number(req.body.longitude),
+                1
+            );
+
+    }
+
+    res.render('index', {
+        taglist: result,
+        latitude: req.body.latitude,
+        longitude: req.body.longitude
+    });
+
+});
+
 
 module.exports = router;

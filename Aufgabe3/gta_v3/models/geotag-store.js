@@ -26,7 +26,55 @@
 class InMemoryGeoTagStore{
 
     // TODO: ... your code here ...
+    #geotags;
 
+    constructor() {
+        this.#geotags = [];
+    }
+
+    addGeoTag(geotag) {
+        this.#geotags.push(geotag);
+    }
+
+    removeGeoTag(name) {
+        this.#geotags =
+            this.#geotags.filter(
+                geotag => geotag.name !== name
+            );
+    }
+
+    getNearbyGeoTags(latitude, longitude, radius) {
+
+        return this.#geotags.filter(geotag => {
+
+            const distance =
+                Math.sqrt( Math.pow(geotag.latitude - latitude, 2) +  Math.pow(geotag.longitude - longitude, 2) ) * 111;
+            return distance <= radius;
+
+        });
+    }
+
+    searchNearbyGeoTags(latitude, longitude, radius, keyword) {
+
+        const nearbyTags =
+            this.getNearbyGeoTags(
+                latitude,
+                longitude,
+                radius
+            );
+
+        if (!keyword) {
+            return nearbyTags;
+        }
+
+        const searchTerm =
+            keyword.toLowerCase();
+
+        return nearbyTags.filter(geotag =>
+            geotag.name.toLowerCase().includes(searchTerm) ||
+            geotag.hashtag.toLowerCase().includes(searchTerm)
+        );
+    }
 }
 
-module.exports = InMemoryGeoTagStore
+module.exports = InMemoryGeoTagStore;
