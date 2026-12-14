@@ -30,7 +30,7 @@ const GEOLOCATION_API = {
 
 // This is the real API.
 // If there are problems with it, comment out the line.
-//const geoLocationApi = navigator.geolocation
+//GEOLOCATION_API = navigator.geolocation;
 
 /**
   * A class to help using the HTML5 Geolocation API.

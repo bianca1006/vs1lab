@@ -56,25 +56,5 @@ class LocationHelper {
             alert(error.message)
         });
     }
-    static updateLocation(){
-        LocationHelper.findLocation(function (helper) {
-            const lat = helper.latitude;
-            const lon = helper.longitude;
 
-            document.querySelector("#latitude1").value = lat;
-            document.querySelector("#longitude1").value = lon;
-
-            document.querySelector("#latitude2").value = lat;
-            document.querySelector("#longitude2").value = lon;
-
-            // Karte initialisieren
-            const mapManager = new MapManager();
-            mapManager.initMap(lat,lon);
-            mapManager.updateMarkers(lat,lon);
-
-             // Platzhalter-Bild und Beschreibung entfernen
-            //document.querySelector("#mapView").remove();
-            //document.querySelector("#map span").remove();
-        });
-    }
 }
