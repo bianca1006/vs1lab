@@ -48,18 +48,27 @@ const GEOLOCATION_API = {
  * It is called once the page has been fully loaded.
  */
 // ... your code here ...
-        function updateLocation(){
+        
+function updateLocation() {
 
-        const lat1 = document.querySelector("#latitude1").value;
-        const lon1 = document.querySelector("#longitude1").value;
+    const lat1 = document.querySelector("#latitude1").value;
+    const lon1 = document.querySelector("#longitude1").value;
 
-        const lat2 = document.querySelector("#latitude2").value;
-        const lon2 = document.querySelector("#longitude2").value;
+    const lat2 = document.querySelector("#latitude2").value;
+    const lon2 = document.querySelector("#longitude2").value;
 
-        const mapManager = new MapManager();
+    // GeoTags aus dem HTML-Element auslesen
+    const tagsJson = document.querySelector("#map").dataset.tags;
 
-        if(lat1==="" || lat2==="" || lon1==="" ||lon2===""){
+    // JSON in ein JavaScript-Array umwandeln
+    const tags = JSON.parse(tagsJson || "[]");
+
+    const mapManager = new MapManager();
+
+    if (lat1 === "" || lat2 === "" || lon1 === "" || lon2 === "") {
+
         LocationHelper.findLocation(function (helper) {
+
             const lat = helper.latitude;
             const lon = helper.longitude;
 
@@ -68,22 +77,29 @@ const GEOLOCATION_API = {
 
             document.querySelector("#latitude2").value = lat;
             document.querySelector("#longitude2").value = lon;
-            
-             // Karte initialisieren
-            
-            mapManager.initMap(lat,lon);
-            mapManager.updateMarkers(lat,lon);
 
-             // Platzhalter-Bild und Beschreibung entfernen
+            // Karte initialisieren
+            mapManager.initMap(lat, lon);
+
+            // GeoTag-Marker anzeigen
+            mapManager.updateMarkers(lat, lon, tags);
+
+            // Platzhalter-Bild und Beschreibung entfernen
             document.querySelector("#mapView").remove();
             document.querySelector("#map span").remove();
+
         });
 
     } else {
-        mapManager.initMap(lat1,lon1);
-        mapManager.updateMarkers(lat1,lon1);
+
+        mapManager.initMap(lat1, lon1);
+
+        // GeoTag-Marker anzeigen
+        mapManager.updateMarkers(lat1, lon1, tags);
+
     }
 }
+
 
 /*asynchron abfangen => if-else
     => immer map loaden; wenn lat/lon nicht da, dann loaden
