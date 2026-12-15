@@ -36,9 +36,9 @@ const GeoTag = require('../models/geotag');
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
 
-const GeoTagExamples = require('../models/geotag-examples');
 
-const store = new GeoTagStore();
+const GeoTagExamples = require('../models/geotag-examples');
+const store = new GeoTagStore(); // hier werden die geotags gespeichert. the store lebt auf dem server while the app is running
 GeoTagExamples.tagList.forEach(tag => {
     store.addGeoTag(
         new GeoTag(
@@ -60,8 +60,13 @@ GeoTagExamples.tagList.forEach(tag => {
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] , latitude: 49.01379, longitude: 8.390071})
+  res.render('index', { taglist: [] , latitude: 49.01379, longitude: 8.390071}) //Ia fișierul EJS, umple-l cu datele mele și trimite-l browserului.
 });
+// req nu e folosit deloc aici pt ca GET/ e prima incarcare a paginii . cand intru pe localhost browserul nu trimite formularul.
+// de aceea sunt date niste valori initiale ca formularul sa nu fie gol
+//Bei der GET-Route / werden keine Formulardaten übertragen,deshalb wird req nicht verwendet. Es werden nur Standardwerte an das EJS-Template übergeben.
+
+
 
 /**
  * Route '/tagging' for HTTP 'POST' requests.

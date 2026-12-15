@@ -39,10 +39,10 @@
                     <legend>Add a new Geo Tag</legend>
 
                     <label for="latitude1"> Latitude: </label>
-                    <input id="latitude1" name="latitude" value="<%= latitude || 49.01379 %>" readonly> 
+                    <input id="latitude1" name="latitude" value="<%= latitude %>" readonly> 
                     
                     <label for="longitude1"> Longitude: </label>
-                    <input id="longitude1" name="longitude" value="<%= longitude || 8.390071 %>" readonly>
+                    <input id="longitude1" name="longitude" value="<%= longitude  %>" readonly>
 
                     <label for="name"> Name: </label>
                     <input required type="text" id="name" name="name" maxlength="10" placeholder="e.g. Central Berlin">
@@ -71,10 +71,10 @@
                     <input id="searchterm" name="searchterm" type="text" placeholder="e.g. Berlin">
 
                     <label  hidden for="latitude2"> Latitude: </label>
-                    <input type="hidden" id="latitude2" name="latitude" value="<%= latitude || 49.01379 %>">
+                    <input type="hidden" id="latitude2" name="latitude" value="<%= latitude %>">
 
                     <label hidden for="longitude2" > Longitude: </label>
-                    <input type="hidden" id="longitude2" name="longitude" value="<%= longitude || 8.390071 %>">
+                    <input type="hidden" id="longitude2" name="longitude" value="<%= longitude %>">
 
                     <button type="submit"> Search </button>
                 </fieldset>

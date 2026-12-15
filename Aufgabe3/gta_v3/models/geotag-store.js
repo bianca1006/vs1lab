@@ -26,7 +26,7 @@
 class InMemoryGeoTagStore{
 
     // TODO: ... your code here ...
-    #geotags;
+    #geotags; //# = private geotags array
 
     constructor() {
         this.#geotags = [];
@@ -37,18 +37,14 @@ class InMemoryGeoTagStore{
     }
 
     removeGeoTag(name) {
-        this.#geotags =
-            this.#geotags.filter(
-                geotag => geotag.name !== name
-            );
+        this.#geotags = this.#geotags.filter( geotag => geotag.name !== name);  //we are keeping the geotags that aren't named like 'name'
     }
 
     getNearbyGeoTags(latitude, longitude, radius) {
 
         return this.#geotags.filter(geotag => {
 
-            const distance =
-                Math.sqrt( Math.pow(geotag.latitude - latitude, 2) +  Math.pow(geotag.longitude - longitude, 2) ) * 111;
+            const distance = Math.sqrt( Math.pow(geotag.latitude - latitude, 2) +  Math.pow(geotag.longitude - longitude, 2) ) * 111;
             return distance <= radius;
 
         });
@@ -67,8 +63,7 @@ class InMemoryGeoTagStore{
             return nearbyTags;
         }
 
-        const searchTerm =
-            keyword.toLowerCase();
+        const searchTerm = keyword.toLowerCase();
 
         return nearbyTags.filter(geotag =>
             geotag.name.toLowerCase().includes(searchTerm) ||
